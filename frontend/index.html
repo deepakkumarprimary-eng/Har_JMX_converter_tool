@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HAR to JMX Converter</title>
+<style>
+:root{--bg:#1a1a2e;--surface:#16213e;--surface2:#0f3460;--accent:#e94560;--accent2:#533483;--text:#eaeaea;--text-dim:#a0a0b0;--success:#4caf50;--warning:#ff9800;--border:#2a2a4a;--radius:8px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
+header{background:var(--surface);border-bottom:1px solid var(--border);padding:16px 24px;display:flex;align-items:center;justify-content:space-between}
+header h1{font-size:1.4rem;font-weight:600}
+header h1 span{color:var(--accent)}
+.btn{padding:8px 16px;border:none;border-radius:var(--radius);cursor:pointer;font-size:.85rem;font-weight:500;transition:all .2s}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:#d63851}
+.btn-secondary{background:var(--surface2);color:var(--text);border:1px solid var(--border)}
+.btn-secondary:hover{background:var(--accent2)}
+.btn-success{background:var(--success);color:#fff}
+.btn-success:hover{opacity:.9}
+.btn-sm{padding:4px 10px;font-size:.75rem}
+.btn-danger{background:#c0392b;color:#fff}
+main{padding:24px;max-width:1400px;margin:0 auto}
+.upload-zone{border:2px dashed var(--border);border-radius:var(--radius);padding:60px;text-align:center;cursor:pointer;transition:border-color .3s}
+.upload-zone:hover,.upload-zone.dragover{border-color:var(--accent)}
+.upload-zone h2{margin-bottom:8px;font-size:1.2rem}
+.upload-zone p{color:var(--text-dim);font-size:.9rem}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--border);margin-bottom:16px}
+.tab{padding:10px 20px;cursor:pointer;border-radius:var(--radius) var(--radius) 0 0;font-size:.85rem;color:var(--text-dim);transition:all .2s}
+.tab:hover{color:var(--text);background:var(--surface)}
+.tab.active{color:var(--accent);background:var(--surface);border-bottom:2px solid var(--accent)}
+.panel{display:none}
+.panel.active{display:block}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px}
+.card-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.card-title{font-weight:600;font-size:.9rem}
+.badge{display:inline-block;padding:2px 8px;border-radius:12px;font-size:.7rem;font-weight:600}
+.badge-get{background:#2196f3;color:#fff}
+.badge-post{background:#4caf50;color:#fff}
+.badge-put{background:#ff9800;color:#fff}
+.badge-delete{background:#f44336;color:#fff}
+.badge-patch{background:#9c27b0;color:#fff}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--border)}
+th{color:var(--text-dim);font-weight:500}
+input[type="text"],textarea{background:var(--bg);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:4px;font-size:.82rem;width:100%}
+input[type="text"]:focus,textarea:focus{outline:none;border-color:var(--accent)}
+.preview-box{background:#0d1117;border:1px solid var(--border);border-radius:var(--radius);padding:16px;font-family:'Cascadia Code','Fira Code',monospace;font-size:.75rem;line-height:1.5;max-height:600px;overflow:auto;white-space:pre-wrap;word-break:break-all}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:20px}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:16px;text-align:center}
+.stat-card .number{font-size:1.8rem;font-weight:700;color:var(--accent)}
+.stat-card .label{font-size:.75rem;color:var(--text-dim);margin-top:4px}
+.mono{font-family:monospace;font-size:.8rem}
+.truncate{max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.loading{text-align:center;padding:40px;color:var(--text-dim)}
+.toggle{position:relative;width:36px;height:20px;display:inline-block}
+.toggle input{opacity:0;width:0;height:0}
+.toggle .slider{position:absolute;inset:0;background:var(--border);border-radius:20px;cursor:pointer;transition:.3s}
+.toggle .slider::before{content:'';position:absolute;width:14px;height:14px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.3s}
+.toggle input:checked+.slider{background:var(--success)}
+.toggle input:checked+.slider::before{transform:translateX(16px)}
+.arrow{color:var(--accent);font-weight:bold;margin:0 8px}
+</style>
+</head>
+<body>
+<header>
+<h1>HAR <span>&#8594;</span> JMX Converter</h1>
+<div id="header-actions" style="display:none">
+<button class="btn btn-success" onclick="exportJmx()">Export JMX</button>
+</div>
+</header>
+<main id="app"></main>
+<script src="app.js"></script>
+</body>
+</html>
